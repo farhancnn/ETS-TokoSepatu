@@ -29,8 +29,8 @@ class Database {
     }
 
     public function insertProduk($nama, $brand, $harga, $stok, $gambar) {
-        $stmt = $this->db->prepare("INSERT INTO produk (nama, brand, harga, stok, gambar) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("ssiiss", $nama, $brand, $harga, $stok, $gambar);
+        $stmt = $this->db->prepare("INSERT INTO produk (nama, brand, harga, stok, gambar) VALUES (?, ?, ?, ?, ?)");
+        $stmt->bind_param("ssiis", $nama, $brand, $harga, $stok, $gambar);
         return $stmt->execute();
     }
 
@@ -62,5 +62,5 @@ class Database {
     $stmt = $this->db->prepare("UPDATE produk SET stok = stok - 1 WHERE id = ? AND stok > 0");
     $stmt->bind_param("i", $id);
     return $stmt->execute();
-}
+    }
 }
