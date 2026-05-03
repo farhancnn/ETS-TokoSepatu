@@ -48,7 +48,7 @@ class Database {
 
     public function updateProduk($id, $nama, $brand, $harga, $stok, $gambar) {
         $stmt = $this->db->prepare("UPDATE produk SET nama=?, brand=?, harga=?, stok=?, gambar=? WHERE id=?");
-        $stmt->bind_param("ssiissi", $nama, $brand, $harga, $stok, $gambar, $id);
+        $stmt->bind_param("ssiisi", $nama, $brand, $harga, $stok, $gambar, $id);
         return $stmt->execute();
     }
 
